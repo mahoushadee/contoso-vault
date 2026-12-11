@@ -4,35 +4,48 @@
 # letter = chr (77) # number -> character
 # print (letter)
 
-ALPHABET_SIZE = 34
+ALPHABET_SIZE:int = 26
 
 message: str = input ("Message : ")
-key: int = input ("Key : ")
+key: int = int(input ("Key : "))
 
-ciphertext = ""
+ciphertext:str = ""
 
 for character in message:
     if "A" <= character <= "Z":
-        shifted = ord (character) + key
+        shifted:int = ord (character) + key
         if shifted > ord ("Z"):
             shifted -= ALPHABET_SIZE
         ciphertext += chr(shifted)
-    else :
+
+    elif "a" <= character <= "z":
+        shifted = ord(character)+key
+        if shifted > ord ("z"):
+            shifted -= ALPHABET_SIZE
+        ciphertext += chr (shifted)
+    else:
         ciphertext += character
 
-print ("Ciphertext :",ciphertext)
+print ("Ciphertext : ",ciphertext)
 
-plaintext = ""
+plaintext: str =""
 
 for character in ciphertext:
     if "A" <= character <= "Z":
-        shifted = ord (character) - key
+        shifted:int = ord (character) - key
         if shifted < ord ("A"):
             shifted += ALPHABET_SIZE
         plaintext += chr(shifted)
-    else :
-        plaintext += character
 
-print ("Plaintext : ", plaintext)
+    elif "a" <= character <= "z":
+            shifted = ord(character)- key
+            if shifted < ord ("a"):
+                shifted += ALPHABET_SIZE
+            plaintext += chr (shifted)
+    else:
+            plaintext += character
 
-assert message == plaintext, "The encryption-decryption loop doesn't close."
+print ("Plaintext : ",plaintext)
+
+assert plaintext == message
+    
